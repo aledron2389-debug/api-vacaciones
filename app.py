@@ -46,7 +46,9 @@ def conectar():
     import psycopg2
     import psycopg2.extras
 
-    url = os.environ.get("DATABASE_URL")
+    url = os.environ.get("DATABASE_URL") or os.environ.get(
+        "URL_DE_LA_BASE_DE_DATOS"
+    )
     if not url:
         raise RuntimeError(
             "Falta DATABASE_URL. Configúrala en el panel del hosting "
